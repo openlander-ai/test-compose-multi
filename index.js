@@ -1,0 +1,1 @@
+const express=require('express');const Redis=require('ioredis');const app=express();const redis=new Redis(process.env.REDIS_URL||'redis://redis:6379');app.get('/count',async(req,res)=>{const count=await redis.incr('hits');res.json({count});});app.listen(process.env.PORT||3000,()=>console.log('listening'));
